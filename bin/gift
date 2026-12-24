@@ -1,0 +1,51 @@
+
+#!/usr/bin/env bash
+
+gift_one() {
+    local part="$1"
+
+    printf '\n'
+    printf '%s\n' \
+        '       .-""""-.' \
+        "     .'  _     '." \
+        '    /   ( )     \' \
+        '   |   .---.     |' \
+        '   |   `---`     |' \
+        '    \           /' \
+        "     '.       .'" \
+        "       '-.__.-'"
+
+    printf '\n  %s HAS BEEN GIFTED! 🍊\n\n' "${part^^}"
+}
+
+case "${1,,}" in
+    cpu|gpu|ram|tpu|motherboard|disk|network|audio)
+        gift_one "$1"
+        ;;
+    all)
+        for part in cpu gpu ram tpu motherboard disk network audio; do
+            gift_one "$part"
+        done
+        ;;
+    help|"")
+        echo "GIFT - Christmas Hardware Gifting Utility"
+        echo
+        echo "Usage: gift <component>"
+        echo
+        echo "Components:"
+        echo "  cpu          Central Processing Unit"
+        echo "  gpu          Graphics Processing Unit"
+        echo "  ram          Random Access Memory"
+        echo "  tpu          Tensor Processing Unit"
+        echo "  motherboard  Motherboard"
+        echo "  disk         Storage"
+        echo "  network      Network hardware"
+        echo "  audio        Audio hardware"
+        echo "  all          Gift everything"
+        ;;
+    *)
+        echo "Unknown component: $1"
+        echo "Try: gift help"
+        exit 1
+        ;;
+esac
